@@ -1,9 +1,9 @@
 <template>
   <nav class="nav" :class="{ 'nav--scrolled': isScrolled }">
-    <div class="nav__logo">
+    <a href="#hero" class="nav__logo">
       <span class="nav__logo-text">CBA</span>
       <span class="nav__logo-sub">CHRIS BARKER ACADEMY</span>
-    </div>
+    </a>
     <div class="nav__links">
       <a href="#pillars" class="nav__link">Pillars</a>
       <a href="#transformation" class="nav__link">Philosophy</a>
@@ -53,6 +53,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   flex-direction: column;
   gap: 0;
   line-height: 1;
+  text-decoration: none;
 }
 
 .nav__logo-text {
