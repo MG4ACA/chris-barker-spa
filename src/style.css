@@ -1,0 +1,178 @@
+/* ═══════════════════════════════════════════════════════════
+   CHRIS BARKER ACADEMY — GLOBAL DESIGN SYSTEM
+   Premium · Cinematic · Disciplined
+═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* — Color Architecture */
+  --void: #000000;
+  --abyss: #050507;
+  --obsidian: #0a0a0f;
+  --obsidian-mid: #0f0f18;
+  --dark-surface: #13131e;
+  --dark-card: #181824;
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-glow: rgba(212, 175, 55, 0.3);
+
+  /* — Gold System */
+  --gold-pure: #d4af37;
+  --gold-light: #f0d060;
+  --gold-dim: #a08820;
+  --gold-ghost: rgba(212, 175, 55, 0.08);
+  --gold-glow: rgba(212, 175, 55, 0.15);
+
+  /* — Platinum accents */
+  --platinum: #e8e8f0;
+  --silver: #c0c0d0;
+  --muted: rgba(255, 255, 255, 0.35);
+  --faded: rgba(255, 255, 255, 0.15);
+
+  /* — Typography */
+  --font-display: 'Bebas Neue', 'Impact', sans-serif;
+  --font-serif: 'Cormorant Garamond', 'Georgia', serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+
+  /* — Spacing Scale */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 8rem;
+  --space-2xl: 12rem;
+
+  /* — Motion */
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-power: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-base: 0.4s var(--ease-power);
+}
+
+/* — Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis handles smooth scroll */
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--abyss);
+  color: var(--platinum);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* — Custom cursor */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 10000;
+  mix-blend-mode: difference;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--gold-pure);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease, width 0.2s ease, height 0.2s ease;
+}
+
+.cursor-ring {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--gold-pure);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s var(--ease-power), width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+  opacity: 0.7;
+}
+
+body:has(a:hover) .cursor-ring,
+body:has(button:hover) .cursor-ring {
+  width: 60px;
+  height: 60px;
+  opacity: 1;
+}
+
+/* — Scrollbar */
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: var(--obsidian);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold-dim);
+  border-radius: 2px;
+}
+
+/* — Selection */
+::selection {
+  background: var(--gold-pure);
+  color: var(--void);
+}
+
+/* — Utility */
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 3rem;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.5rem;
+  }
+}
+
+.text-gold {
+  color: var(--gold-pure);
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+/* — Gold line separator */
+.gold-line {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-pure), transparent);
+  margin: var(--space-md) 0;
+}
+
+/* — Clip text animation base */
+.clip-reveal {
+  overflow: hidden;
+  display: block;
+}
+
+/* — Section transitions */
+section {
+  position: relative;
+}
+
+/* — Background noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
